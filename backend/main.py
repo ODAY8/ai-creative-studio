@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from pydantic import BaseModel
 import uuid
-from database import init_db, save_job, get_all_jobs
+from database import init_db, save_job, get_all_jobs, get_job_by_id
 
 app = FastAPI()
 init_db()
@@ -42,7 +42,11 @@ def generate(request: GenerateRequest):
     }
 
 
-@app.get("/jobs")
-def get_jobs():
-    jobs = get_all_jobs()
-    return jobs
+@app.get("/jobs/{job_id}")
+def get_job(job_id):
+    job = get_job_by_id(job_id)
+
+    if job is None:
+        return {"message": "Job not found"}
+
+    return job

@@ -51,7 +51,20 @@ def get_all_jobs():
     connection.close()
     return jobs
 
+def get_job_by_id(job_id):
+    connection = sqlite3.connect("ai_studio.db")
+    connection.row_factory = sqlite3.Row
+    cursor = connection.cursor()
 
+    cursor.execute(
+        "SELECT * FROM generation_jobs WHERE job_id = ?",
+        (job_id,)
+    )
+
+    row = cursor.fetchone()
+
+    connection.close()
+    return dict(row) if row else None
 
 
 
