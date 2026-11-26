@@ -65,6 +65,15 @@ def get_job_by_id(job_id):
 
     connection.close()
     return dict(row) if row else None
+def update_job_status(job_id, status):
+    connection = sqlite3.connect("ai_studio.db")
+    cursor = connection.cursor()
+    cursor.execute(
+    "UPDATE generation_jobs SET status = ? WHERE job_id = ?",
+    (status, job_id)
+    )
+    connection.commit()
+    connection.close()
 
 
 
