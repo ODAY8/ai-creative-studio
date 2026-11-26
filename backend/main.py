@@ -1,5 +1,5 @@
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import uuid
 from database import init_db, save_job, get_all_jobs, get_job_by_id
@@ -47,6 +47,6 @@ def get_job(job_id):
     job = get_job_by_id(job_id)
 
     if job is None:
-        return {"message": "Job not found"}
+        raise HTTPException(status_code=404, detail="Job not found")
 
     return job
