@@ -3,6 +3,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 import uuid
 from database import init_db, save_job, get_all_jobs, get_job_by_id, update_job_status
+from typing import Literal
 
 app = FastAPI()
 init_db()
@@ -41,7 +42,7 @@ def generate(request: GenerateRequest):
         "status": "pending"
     }
 class UpdateStatusRequest(BaseModel):
-    status: str
+  status: Literal["pending", "processing", "completed", "failed"]
 
 
 
