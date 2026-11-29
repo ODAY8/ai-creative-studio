@@ -1,9 +1,11 @@
 
 import sqlite3
 
+DB_PATH = "ai_studio.db"
+
 
 def init_db():
-    connection = sqlite3.connect("ai_studio.db")
+    connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -21,7 +23,7 @@ def init_db():
 
 
 def save_job(job_id, prompt, width, height, status):
-    connection = sqlite3.connect("ai_studio.db")
+    connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
 
     cursor.execute("""
@@ -35,7 +37,7 @@ def save_job(job_id, prompt, width, height, status):
 
 
 def get_all_jobs():
-    connection = sqlite3.connect("ai_studio.db")
+    connection = sqlite3.connect(DB_PATH)
 
 
     connection.row_factory = sqlite3.Row
@@ -52,7 +54,7 @@ def get_all_jobs():
     return jobs
 
 def get_job_by_id(job_id):
-    connection = sqlite3.connect("ai_studio.db")
+    connection = sqlite3.connect(DB_PATH)
     connection.row_factory = sqlite3.Row
     cursor = connection.cursor()
 
@@ -66,7 +68,7 @@ def get_job_by_id(job_id):
     connection.close()
     return dict(row) if row else None
 def update_job_status(job_id, status):
-    connection = sqlite3.connect("ai_studio.db")
+    connection = sqlite3.connect(DB_PATH)
     cursor = connection.cursor()
     cursor.execute(
     "UPDATE generation_jobs SET status = ? WHERE job_id = ?",
