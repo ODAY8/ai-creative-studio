@@ -1,26 +1,24 @@
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 import uuid
+from api.jobs import router
 from database import init_db, save_job, get_all_jobs, get_job_by_id, update_job_status
-from typing import Literal
 
 app = FastAPI()
 init_db()
 
+app.include_router(router)
 
 
 class GenerateRequest(BaseModel):
-    prompt: str
-    width: int
-    height: int
+    prompt: str = Field(min_length=1, max_length=1000)
+    width: int = Field(gt=0, le=2048)
+    height: int = Field(gt=0, le=2048)
 
 @app.get("/")
 def home():
     return {"message": "AI Creative Studio API is running"}
-
-
-
 
 @app.post("/generate")
 def generate(request: GenerateRequest):
@@ -41,30 +39,11 @@ def generate(request: GenerateRequest):
         "height": request.height,
         "status": "pending"
     }
-class UpdateStatusRequest(BaseModel):
-  status: Literal["pending", "processing", "completed", "failed"]
 
 
 
-@app.get("/jobs/{job_id}")
-def get_job(job_id):
-    job = get_job_by_id(job_id)
 
-    if job is None:
-        raise HTTPException(status_code=404, detail="Job not found")
 
-    return job
-@app.patch("/jobs/{job_id}/status")
-def update_status(job_id, request: UpdateStatusRequest):
-    existing_job = get_job_by_id(job_id)
 
-    if existing_job is None:
-        raise HTTPException(status_code=404, detail="Job not found")
-
-    update_job_status(job_id, request.status)
-
-    updated_job = get_job_by_id(job_id)
-
-    return updated_job
     
     
